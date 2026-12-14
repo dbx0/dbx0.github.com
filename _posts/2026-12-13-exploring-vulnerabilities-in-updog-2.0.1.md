@@ -202,11 +202,8 @@ so even with `--hide-base-path` enabled, an attacker can learn the full path jus
 ```bash
 # with --hide-base-path enabled, request an unreadable path
 $ curl http://TARGET:9090/locked
-# response: Read Permission Denied: /home/alice/share/locked
+# response: Read Permission Denied: /home/dummy/share/locked
 ```
-
-fix: use the relative path in error messages when `--hide-base-path` is set
-
 ---
 
 ## what about RCE?
