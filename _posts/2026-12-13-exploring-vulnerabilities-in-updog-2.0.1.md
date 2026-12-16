@@ -208,9 +208,14 @@ $ curl http://TARGET:9090/locked
 
 ## what about RCE?
 
-you may have seen [my tweet](https://x.com/maldbx0/status/2132251655068622961) about reaching RCE on a misconfigured instance. 
+here's a quick demo of reaching RCE on a misconfigured instance:
 
-there is one scenario where you get root code execution: if the operator runs `sudo updog -d /` (to bind a low port, for example), you can upload a cron job to `/etc/cron.d/` and the cron daemon picks it up automatically. 
+<video controls muted loop playsinline preload="metadata">
+  <source src="/assets/videos/updog-rce-root.mp4" type="video/mp4">
+  your browser does not support the video tag.
+</video>
+
+in the scenario above, if the operator runs `sudo updog -d /` (to bind a low port, for example), you can upload a cron job to `/etc/cron.d/` and the cron daemon picks it up automatically, giving you remote code execution.
 
 this isn't really a vulnerability in updog. 
 
