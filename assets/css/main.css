@@ -29,9 +29,10 @@ body {
 
 .header nav {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 0 10px;
 }
 
 .header a {
@@ -76,8 +77,9 @@ body {
     margin-top: 20px;
     margin-right: auto;
     margin-left: auto;
-    max-width: 800px;
+    max-width: 840px; /* 800px of content + padding */
     width: 100%;
+    box-sizing: border-box;
     text-align: left;
 }
 
